@@ -2,7 +2,7 @@
 <html lang="fr">
 
 <head>
-    <meta charset="utf 8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mini catalogue</title>
     <link rel="stylesheet" href="style.css">
@@ -13,17 +13,22 @@
     <main id="app">
         <h1>{{ titre }}</h1>
         <header>
-            <label class="filtres">
-                <input type="search" placeholder="Rechercher" aria-label="Rexhercher" v-model="recherche">
+            <div class="filtres">
+                <input type="search" placeholder="Rechercher" aria-label="Rechercher" v-model="recherche">
                 <select aria-label="Catégorie" v-model="categorie">
                     <option value="toutes">Toute les catégories</option>
                     <option value="Informatique">Informatique</option>
                     <option value="Audio">Audio</option>
                     <option value="Accessoires">Accessoires</option>
                 </select>
+                <select aria-label="Trier par défaut" v-model="tri">
+                    <option value="nom">Trier par nom</option>
+                    <option value="prix">Trier par prix</option>
+                </select>
+                <button @click="reinitialiser">Réinitialiser</button>
                 <label><input type="checkbox" v-model="enStock"> En stock uniquement</label>
-                </div>
-                <p>{{produitsFiltres.length}} produit(s) sur {{produitsFiltres.length}}</p>
+            </div>
+            <p>{{ produitsFiltres.length }} produit(s) sur {{ produits.length }}</p>
         </header>
 
         <div class="grille">
@@ -54,20 +59,29 @@
                     recherche: '',
                     categorie: 'toutes',
                     enStock: false, //dik la case n'est pas cochée par défaut 
+                    tri: 'nom',
                 };
             },
             computed: {
                 produitsFiltres() {
                     const texte = this.recherche.trim().toLowerCase();
-                    return this.produits.filter((p) => {
-                        return p.nom.toLowerCase().includes(texte) && (this.categorie === 'toutes' || p.categorie === this.categorie);
-                    })
-                    if (!enStock) {
-                        return this.produits.filter((p) => p.stock > 0);
-                    } else {
-                        return this.produits;
+                    const liste = this.produits.filter((p) => {
+                        return p.nom.toLowerCase().includes(texte)
+                            && (this.categorie === 'toutes' || p.categorie === this.categorie)
+                    });
+                    if (this.tri === 'prix') {
+                        return liste.sort((a, b) => a.prix - b.prix);
                     }
+                    return liste.sort((a, b) => a.nom.localeCompare(b.nom));
                 }
+            },
+            methods: {
+                reinitialiser() {
+                    this.recherche = '';
+                    this.categorie = 'toutes';
+                    this.enStock = false;
+                    this.tri = 'nom';
+                },
             },
         }).mount('#app');
     </script>

@@ -76,6 +76,28 @@ header {
     cursor: pointer;
 }
 
+.filtres > button {
+    min-height: 2.9rem;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: #536dfe;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.filtres > button:hover {
+    background: #4058e8;
+}
+
+.filtres > button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(83, 109, 254, 0.2);
+}
+
 .filtres > input[type="search"]:focus,
 .filtres > select:focus {
     border-color: #536dfe;
