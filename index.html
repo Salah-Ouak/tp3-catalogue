@@ -12,12 +12,28 @@
 <body>
     <main id="app">
         <h1>{{ titre }}</h1>
+        <div class="grille">
+            <article v-for="p in produits" :key="p.id" class="carte">
+                <h2>{{p.nom}}</h2>
+                <p>{{p.categorie}}</p>
+                <p class="prix">{{p.prix}} DH</p>
+            </article>
+        </div>
     </main>
     <script>
         Vue.createApp({
             data() {
                 return {
                     titre: 'Mini catalogue',
+                    produits: [
+                        {id:1, nom:'Clavier mécanique', categorie:'Informatique', prix:450, stock:12},
+                        {id:2, nom:'Casque audio', categorie:'Audio', prix:600, stock:0},
+                        {id:3, nom:'Souris sans fil', categorie:'Informatique', prix:250, stock:5},
+                        {id:4, nom:'Batterie portable', categorie:'Accessoires', prix:350, stock:8},
+                        {id:5, nom:'Webcam HD', categorie:'Informatique', prix:300, stock:3},
+                        {id:6, nom:'Enceinte Bluetooth', categorie:'Audio', prix:400, stock:0},
+                        {id:7, nom:'Batterie externe', categorie:'Accessoires', prix:1200, stock:1},
+                    ]
                 };
             },
         }).mount('#app');
