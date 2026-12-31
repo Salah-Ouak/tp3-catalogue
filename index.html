@@ -12,17 +12,20 @@
 <body>
     <main id="app">
         <h1>{{ titre }}</h1>
-        <label class="filtres">
-            <input type="search" placeholder="Rechercher" aria-label="Rexhercher" v-model="recherche">
-            <select aria-label="Catégorie" v-model="categorie">
-                <option value="toutes">Toute les catégories</option>
-                <option value="Informatique">Informatique</option>
-                <option value="Audio">Audio</option>
-                <option value="Accessoires">Accessoires</option>
-            </select>
-            <label><input type="checkbox" v-model="enStock"> En stock uniquement</label>
-        </div>
-        <p>{{produitsFiltres.length}} produit(s) sur {{produits.length}}</p>
+        <header>
+            <label class="filtres">
+                <input type="search" placeholder="Rechercher" aria-label="Rexhercher" v-model="recherche">
+                <select aria-label="Catégorie" v-model="categorie">
+                    <option value="toutes">Toute les catégories</option>
+                    <option value="Informatique">Informatique</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Accessoires">Accessoires</option>
+                </select>
+                <label><input type="checkbox" v-model="enStock"> En stock uniquement</label>
+                </div>
+                <p>{{produitsFiltres.length}} produit(s) sur {{produitsFiltres.length}}</p>
+        </header>
+
         <div class="grille">
             <article v-for="p in produitsFiltres" :key="p.id" :class="{ rupture: p.stock===0 }" class="carte">
                 <h2>{{p.nom}}</h2>
@@ -32,6 +35,7 @@
                 <p v-else>Rupture de stock</p>
             </article>
         </div>
+        <p v-if="produitsFiltres.length === 0" style="color: #c33e46;">Aucun produit ne correspond à ce filtre!</p>
     </main>
     <script>
         Vue.createApp({
@@ -39,26 +43,30 @@
                 return {
                     titre: 'Mini catalogue',
                     produits: [
-                        {id:1, nom:'Clavier mécanique', categorie:'Informatique', prix:450, stock:12},
-                        {id:2, nom:'Casque audio', categorie:'Audio', prix:600, stock:0},
-                        {id:3, nom:'Souris sans fil', categorie:'Informatique', prix:250, stock:5},
-                        {id:4, nom:'Batterie portable', categorie:'Accessoires', prix:350, stock:8},
-                        {id:5, nom:'Webcam HD', categorie:'Informatique', prix:300, stock:3},
-                        {id:6, nom:'Enceinte Bluetooth', categorie:'Audio', prix:400, stock:0},
-                        {id:7, nom:'Batterie externe', categorie:'Accessoires', prix:1200, stock:1},
+                        { id: 1, nom: 'Clavier mécanique', categorie: 'Informatique', prix: 450, stock: 12 },
+                        { id: 2, nom: 'Casque audio', categorie: 'Audio', prix: 600, stock: 0 },
+                        { id: 3, nom: 'Souris sans fil', categorie: 'Informatique', prix: 250, stock: 0 },
+                        { id: 4, nom: 'Batterie portable', categorie: 'Accessoires', prix: 350, stock: 8 },
+                        { id: 5, nom: 'Webcam HD', categorie: 'Informatique', prix: 300, stock: 3 },
+                        { id: 6, nom: 'Enceinte Bluetooth', categorie: 'Audio', prix: 400, stock: 0 },
+                        { id: 7, nom: 'Batterie externe', categorie: 'Accessoires', prix: 1200, stock: 1 },
                     ],
                     recherche: '',
-                    categorie:'toutes',
-                    enStock: false,
+                    categorie: 'toutes',
+                    enStock: false, //dik la case n'est pas cochée par défaut 
                 };
             },
-            computed:{
-                produitsFiltres(){
+            computed: {
+                produitsFiltres() {
                     const texte = this.recherche.trim().toLowerCase();
                     return this.produits.filter((p) => {
-                        return p.nom.toLowerCase().includes(texte) && (this.categorie === 'toutes'|| p.categorie === this.categorie) && (this.enStock ? p.stock > 0 : true);
+                        return p.nom.toLowerCase().includes(texte) && (this.categorie === 'toutes' || p.categorie === this.categorie);
                     })
-
+                    if (!enStock) {
+                        return this.produits.filter((p) => p.stock > 0);
+                    } else {
+                        return this.produits;
+                    }
                 }
             },
         }).mount('#app');
