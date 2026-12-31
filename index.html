@@ -12,8 +12,19 @@
 <body>
     <main id="app">
         <h1>{{ titre }}</h1>
+        <label class="filtres">
+            <input type="search" placeholder="Rechercher" aria-label="Rexhercher" v-model="recherche">
+            <select aria-label="Catégorie" v-model="categorie">
+                <option value="toutes">Toute les catégories</option>
+                <option value="Informatique">Informatique</option>
+                <option value="Audio">Audio</option>
+                <option value="Accessoires">Accessoires</option>
+            </select>
+            <label><input type="checkbox" v-model="enStock"> En stock uniquement</label>
+        </div>
+        <p>{{produitsFiltres.length}} produit(s) sur {{produits.length}}</p>
         <div class="grille">
-            <article v-for="p in produits" :key="p.id" :class="{ rupture: p.stock===0 }" class="carte">
+            <article v-for="p in produitsFiltres" :key="p.id" :class="{ rupture: p.stock===0 }" class="carte">
                 <h2>{{p.nom}}</h2>
                 <p>{{p.categorie}}</p>
                 <p class="prix">{{p.prix}} DH</p>
@@ -35,8 +46,20 @@
                         {id:5, nom:'Webcam HD', categorie:'Informatique', prix:300, stock:3},
                         {id:6, nom:'Enceinte Bluetooth', categorie:'Audio', prix:400, stock:0},
                         {id:7, nom:'Batterie externe', categorie:'Accessoires', prix:1200, stock:1},
-                    ]
+                    ],
+                    recherche: '',
+                    categorie:'toutes',
+                    enStock: false,
                 };
+            },
+            computed:{
+                produitsFiltres(){
+                    const texte = this.recherche.trim().toLowerCase();
+                    return this.produits.filter((p) => {
+                        return p.nom.toLowerCase().includes(texte) && (this.categorie === 'toutes'|| p.categorie === this.categorie) && (this.enStock ? p.stock > 0 : true);
+                    })
+
+                }
             },
         }).mount('#app');
     </script>
