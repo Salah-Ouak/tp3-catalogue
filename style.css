@@ -192,10 +192,51 @@ header > p {
     letter-spacing: -0.04em;
 }
 
-.carte p:last-child {
+.carte p:last-of-type {
     color: #25815a;
     font-size: 0.82rem;
     font-weight: 650;
+}
+
+.carte > button,
+.panier button {
+    min-height: 2.7rem;
+    padding: 0.65rem 0.9rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: #536dfe;
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 160ms ease, opacity 160ms ease, box-shadow 160ms ease;
+}
+
+.carte > button {
+    width: 100%;
+    margin-top: 0.65rem;
+}
+
+.carte > button::before {
+    content: "Ajouter au panier";
+}
+
+.carte > button:hover:not(:disabled),
+.panier button:hover {
+    background: #4058e8;
+}
+
+.carte > button:disabled {
+    background: #e7eaf1;
+    color: #929bad;
+    cursor: not-allowed;
+}
+
+.panier button:focus-visible,
+.carte > button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(83, 109, 254, 0.2);
 }
 
 .carte.rupture {
@@ -207,8 +248,67 @@ header > p {
     background: #e05252;
 }
 
-.carte.rupture p:last-child {
+.carte.rupture p:last-of-type {
     color: #c33e46;
+}
+
+.panier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #dce8df;
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #f0f8f2, #fff);
+    box-shadow: 0 8px 24px rgba(27, 72, 44, 0.06);
+}
+
+.panier h2 {
+    flex: 1 1 100%;
+    margin: 0;
+    color: #203b2c;
+    font-size: 1.2rem;
+}
+
+.panier p {
+    margin: 0.25rem 0;
+    color: #526b5b;
+}
+
+.panier p:nth-of-type(1) {
+    color: #203b2c;
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.panier p:nth-of-type(2) {
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    background: #e1f3e7;
+    color: #267247;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.panier button {
+    margin-left: auto;
+    background: #e8eefc;
+    color: #4359b6;
+}
+
+.panier button:hover {
+    color: #fff;
+}
+
+main > p {
+    margin: 1.5rem 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid #f1d8da;
+    border-radius: 0.75rem;
+    background: #fff7f7;
+    font-weight: 600;
 }
 
 @media (max-width: 600px) {
@@ -224,6 +324,11 @@ header > p {
     .filtres > input[type="search"],
     .filtres > select {
         flex-basis: 100%;
+    }
+
+    .panier button {
+        width: 100%;
+        margin-left: 0;
     }
 }
 
